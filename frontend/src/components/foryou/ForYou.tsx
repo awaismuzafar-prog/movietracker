@@ -112,11 +112,10 @@ export default function ForYou() {
       <p className="text-slate-400 text-sm mt-1">
         {mlPowered ? (
           <>
-            🤖 Recommended by your machine-learning model — based on your
-            watchlist
+            Picked by the Python model, from your watchlist
           </>
         ) : (
-          <>Based on your watchlist — you like {genreNames.join(" & ")}</>
+          <>Based on your watchlist. You like {genreNames.join(" & ")}</>
         )}
       </p>
       <div className="mt-4 flex gap-4 overflow-x-auto pb-2">
