@@ -161,7 +161,7 @@ const Movie: React.FC = () => {
               ))}
               <span className="ml-2 text-sm text-slate-400">
                 {myRating > 0
-                  ? `You rated it ${myRating}/5 — saved to your Diary`
+                  ? `You rated it ${myRating}/5. Saved to your Diary`
                   : "Tap a star to log it in your Diary"}
               </span>
             </div>
@@ -209,13 +209,13 @@ const Movie: React.FC = () => {
               <div>
                 <p className="text-slate-400">Release date</p>
                 <p className="text-white font-medium">
-                  {movie?.release_date || "—"}
+                  {movie?.release_date || "-"}
                 </p>
               </div>
               <div>
                 <p className="text-slate-400">Runtime</p>
                 <p className="text-white font-medium">
-                  {movie?.runtime ? `${movie.runtime} min` : "—"}
+                  {movie?.runtime ? `${movie.runtime} min` : "-"}
                 </p>
               </div>
               <div>
@@ -223,7 +223,7 @@ const Movie: React.FC = () => {
                 <p className="text-white font-medium">
                   {movie?.vote_average != null
                     ? `${movie.vote_average.toFixed(1)} / 10`
-                    : "—"}
+                    : "-"}
                 </p>
               </div>
               <div>
@@ -231,7 +231,7 @@ const Movie: React.FC = () => {
                 <p className="text-white font-medium">
                   {movie?.vote_count != null
                     ? movie.vote_count.toLocaleString()
-                    : "—"}
+                    : "-"}
                 </p>
               </div>
             </div>
