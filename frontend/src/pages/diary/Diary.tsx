@@ -28,7 +28,7 @@ export default function Diary() {
       {items.length === 0 ? (
         <div className="mt-8 glass rounded-2xl p-6 max-w-xl">
           <p className="text-slate-300">
-            Nothing logged yet. Open any movie and tap a star to rate it — it
+            Nothing logged yet. Open any movie and tap a star to rate it. It
             will appear here with today&apos;s date.
           </p>
           <Link
