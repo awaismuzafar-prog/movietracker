@@ -78,7 +78,7 @@ export default function Discover() {
     <main className="max-w-7xl mx-auto px-4 pt-6">
       <h1 className="text-3xl font-bold text-white">Discover Movies</h1>
       <p className="text-slate-400 mt-1">
-        Filter by genre, year and sorting to find your next movie.
+        Filter by genre, year and sorting.
       </p>
 
       <div className="mt-6 flex flex-wrap gap-2">
