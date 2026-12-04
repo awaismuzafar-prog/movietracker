@@ -1,7 +1,7 @@
 """Fetch the movie dataset from TMDB and save it as data/movies.csv.
 
 Run once (or again to refresh the data). Reads the TMDB API key from the
-React app's .env file — the key is never printed or stored here.
+React app's .env file. The key is never printed or stored here.
 """
 import csv
 import os

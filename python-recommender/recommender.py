@@ -1,8 +1,8 @@
 """Content-based movie recommender: TF-IDF over genres + plot, cosine similarity.
 
-How it works (thesis summary):
+How it works:
 1. Each movie becomes a text document: its genres + its plot overview.
-   Genres are repeated 3x so sharing a genre counts more than sharing a word.
+   Genres are repeated 6x so sharing a genre counts more than sharing a word.
 2. TF-IDF turns those documents into numbers (rare, distinctive words weigh more).
 3. Cosine similarity measures how alike every pair of movies is (0 = nothing
    in common, 1 = identical).

@@ -2,7 +2,7 @@
 
 Endpoints:
   GET /health
-      {"status": "ok", "movies": 500}
+      {"status": "ok", "movies": 316}
   GET /recommend?movie_ids=27205,157336&limit=10
       Movies most similar to the given liked movies, with a similarity score.
 
