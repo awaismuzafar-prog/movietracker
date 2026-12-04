@@ -2,7 +2,7 @@
 
 # 🎬 MovieTracker
 
-**Find your next favourite movie, with picks made by your own machine learning model.**
+A movie app with a watchlist, a diary, and a Python recommender.
 
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4.9-3178C6?logo=typescript&logoColor=white)
@@ -10,84 +10,60 @@
 ![Flask](https://img.shields.io/badge/Flask-API-000000?logo=flask&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
 ![TMDB](https://img.shields.io/badge/TMDB-API-01B4E4?logo=themoviedatabase&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-
-Browse movies, save a watchlist, keep a diary, and get personal picks from a real recommender.
-
-[✨ Features](#-features) • [🧠 How the ML works](#-how-the-ml-recommender-works) • [🚀 Run it in 5 minutes](#-run-it-in-5-minutes) • [🗂️ Project structure](#️-project-structure)
 
 </div>
 
----
+## What it does
 
-## ✨ Features
+- 🎥 Browse trending, popular, top rated and upcoming movies
+- 🔍 Search any title, and open it for cast, reviews and trailer
+- 🤖 Get picks in "Picked for you", from your watchlist, using the Python model
+- 📌 Save movies to a watchlist, with your total saved and average rating
+- 📖 Rate movies 1 to 5 stars, and keep a diary of what you watched
+- 🏆 See a Top 10 row on the home page
 
-| | What it does |
-|---|---|
-| 🎥 **Discover** | Trending, popular, top rated and upcoming movies, with genre tabs and filters |
-| 🔍 **Search** | Search any title, open it for cast, reviews, runtime and trailer |
-| 🤖 **Picked for you** | Personal picks from your own Python ML model, based on your watchlist |
-| 📌 **Watchlist** | Save movies, see your total saved, average rating and favourite genres |
-| 📖 **Diary** | Rate any movie 1 to 5 stars, it is logged with the date you watched it |
-| 🏆 **Top 10** | Netflix style Top 10 row, with big rank numbers |
-| 💎 **Glass design** | Frosted glass cards, aurora background, smooth animations |
+If the Python server is not running, the app still works. It uses genre picks from TMDB instead.
 
-If the ML server is not running, the app still works. It falls back to genre based picks from TMDB.
+## How the recommender works
 
----
+It is content based filtering. It works in 5 steps.
 
-## 🧠 How the ML recommender works
+1. 📥 Get 415 popular and top rated movies from TMDB. They are in `python-recommender/data/movies.csv`
+2. 🧹 Keep only movies with 300 votes or more. That leaves 316 movies
+3. 📝 Make each movie into words. Its genres, repeated 6 times, plus its plot. Genres count 6 times so a shared genre counts more
+4. 🔢 Use TF-IDF. It turns the words into numbers. Rare words like "heist" count more than common words like "man"
+5. 📐 Use cosine similarity. It measures how alike two movies are, from 0 to 1. Your watchlist movies vote together. The top movies you have not saved yet win
 
-No black box. It is content based filtering, in 5 simple steps.
+Example: Inception gives The Matrix as the top pick, with a score of 0.454.
 
-1. 📥 **Collect** - 415 popular and top rated movies from TMDB, saved in `python-recommender/data/movies.csv`
-2. 🧹 **Clean** - Keep only movies with 300 votes or more, so picks are films people know. That leaves **316 movies**
-3. 📝 **Turn movies into words** - Each movie becomes a text document: its genres, repeated 6 times so a shared genre counts more, plus its plot overview
-4. 🔢 **TF-IDF** - scikit-learn turns those words into numbers. Rare, distinctive words like "heist" or "dystopia" weigh more than common words like "man" or "world"
-5. 📐 **Cosine similarity** - Measures how alike every pair of movies is, from 0 (nothing in common) to 1 (identical). Your watchlist movies vote together, and the top scoring movies you have not saved yet win
-
-**Example**
-
-| You liked | Top pick | Score |
-|---|---|---|
-| Inception | The Matrix | 0.454 |
-| Interstellar | Superman | 0.523 |
-
-Try it yourself: `GET /recommend?movie_ids=27205,157336&limit=10`
-
----
-
-## 🗂️ Project structure
+## Project structure
 
 ```
 movietracker/
-├── README.md                  # You are here
+├── README.md
 ├── .gitignore
-├── frontend/                  # 🎨 React + TypeScript website
+├── frontend/                  # React and TypeScript website
 │   ├── src/pages/             # Home, Discover, Movie, Search, Watchlist, Diary
 │   ├── src/components/        # Hero, MovieCard, Top 10, genre tabs, rows
 │   ├── src/store/             # Redux Toolkit, one slice per TMDB endpoint
 │   └── src/utils/             # Watchlist, diary and genre helpers
-└── python-recommender/        # 🤖 Python ML brain
+└── python-recommender/        # Python recommender
     ├── app.py                 # Flask API, http://localhost:5000
-    ├── recommender.py         # TF-IDF + cosine similarity
+    ├── recommender.py         # TF-IDF and cosine similarity
     ├── fetch_data.py          # Builds data/movies.csv from TMDB
     ├── data/movies.csv        # 415 movies from TMDB
     └── requirements.txt
 ```
 
----
+## How to run it
 
-## 🚀 Run it in 5 minutes
+You need Node.js, Python 3, and a free TMDB API key.
 
-You need only 3 things: **Node.js**, **Python 3**, and a **free TMDB API key**.
+### Step 1. Get a TMDB key
 
-### Step 1. Get your free TMDB key 🔑
+Go to https://www.themoviedb.org/settings/api and copy your key.
 
-1. Go to https://www.themoviedb.org/settings/api
-2. Create a free account and copy your API key (v3 auth)
-
-### Step 2. Add the key to the app 🔐
+### Step 2. Add the key
 
 ```bash
 cd frontend
@@ -96,9 +72,9 @@ cp .env.example .env
 
 Open `.env` and paste your key after `REACT_APP_API_KEY=`
 
-> ⚠️ Never share your real `.env` file. It is already in `.gitignore`.
+Never share your real `.env` file. It is in `.gitignore`.
 
-### Step 3. Start the ML recommender 🤖
+### Step 3. Start the recommender
 
 Open a terminal:
 
@@ -111,11 +87,11 @@ pip install -r requirements.txt
 python app.py
 ```
 
-✅ Check it works: open http://localhost:5000/health in your browser. It should say `{"status": "ok", "movies": 316}`
+Check it works. Open http://localhost:5000/health. It should say `{"status": "ok", "movies": 316}`
 
-### Step 4. Start the website 🎬
+### Step 4. Start the website
 
-Open a **second** terminal:
+Open a second terminal:
 
 ```bash
 cd frontend
@@ -123,60 +99,29 @@ npm install
 npm start
 ```
 
-✅ Open http://localhost:3000 and you are in. Save a few movies to your watchlist, then look at the **"Picked for you"** row on Home. That row is powered by your ML model.
+Open http://localhost:3000. Save a few movies to your watchlist. Then look at "Picked for you" on Home.
 
-### 🔁 Run it again next time
+To run it again, just do Step 3 and Step 4.
 
-```bash
-# Terminal 1
-cd python-recommender
-python app.py
+To refresh the movie data, run `python fetch_data.py` in `python-recommender/`. It reads the key from `frontend/.env`.
 
-# Terminal 2
-cd frontend
-npm start
-```
+## API
 
-That is it. No database, no extra setup.
+- `GET /health` gives `{"status": "ok", "movies": 316}`
+- `GET /recommend?movie_ids=27205,157336&limit=10` gives the 10 movies most like Inception and Interstellar, each with a score from 0 to 1
 
-### 🔄 Refresh the movie data (optional)
+## Tech used
 
-```bash
-cd python-recommender
-python fetch_data.py
-```
+- Frontend: React 18, TypeScript, Redux Toolkit, Tailwind CSS
+- Recommender: Python, Flask, Pandas, scikit-learn, TF-IDF, cosine similarity
+- Data: TMDB API
+- Storage: browser localStorage for watchlist and diary, CSV for the movie data
 
-It reads the TMDB key from `frontend/.env` and rebuilds `data/movies.csv`.
+## Author
 
----
+Awais Muzafar. Computer Science graduate, Beijing Institute of Graphic Communication.
 
-## 🔧 API
+- LinkedIn: https://www.linkedin.com/in/awais-muzafar/
+- GitHub: https://github.com/awaismuzafar-prog
 
-| Endpoint | What it returns |
-|---|---|
-| `GET /health` | `{"status": "ok", "movies": 316}` |
-| `GET /recommend?movie_ids=27205,157336&limit=10` | The 10 movies most similar to Inception and Interstellar, each with a `score` from 0 to 1 |
-
----
-
-## 🛠️ Tech stack
-
-| Part | Tech |
-|---|---|
-| 🎨 Frontend | React 18, TypeScript, Redux Toolkit, Tailwind CSS |
-| 🤖 Recommender | Python, Flask, Pandas, scikit-learn, TF-IDF, cosine similarity |
-| 🎥 Data | TMDB API |
-| 💾 Storage | Browser localStorage for watchlist and diary, CSV for the movie dataset |
-
----
-
-## 👤 Author
-
-Built by **Awais Muzafar**, Computer Science graduate, Beijing Institute of Graphic Communication.
-
-- 💼 LinkedIn: https://www.linkedin.com/in/awais-muzafar/
-- 🐙 GitHub: https://github.com/awaismuzafar-prog
-
----
-
-> 🎥 This product uses the TMDB API but is not endorsed or certified by TMDB.
+This product uses the TMDB API but is not endorsed or certified by TMDB.
