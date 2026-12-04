@@ -54,7 +54,7 @@ export default function Watchlist() {
           <div className="glass rounded-2xl p-5">
             <p className="text-slate-400 text-sm">Average rating</p>
             <p className="text-2xl font-bold text-gold mt-1">
-              {stats.avg != null ? `★ ${stats.avg.toFixed(1)}` : "—"}
+              {stats.avg != null ? `★ ${stats.avg.toFixed(1)}` : "-"}
             </p>
           </div>
           <div className="glass rounded-2xl p-5">
@@ -62,7 +62,7 @@ export default function Watchlist() {
             <p className="text-lg font-bold text-white mt-1">
               {stats.topGenres.length > 0
                 ? stats.topGenres.join(", ")
-                : "—"}
+                : "-"}
             </p>
           </div>
         </div>
